@@ -1,53 +1,31 @@
-# Development Phases & Gate Criteria — PlacementReady
+# Development Phases & Gate Criteria — PlacementReady (Phases A–F)
 
-Every phase follows the **9-step Antigravity Working Protocol** and requires **explicit user approval** before advancing to the next phase.
+Every phase follows the **Antigravity Implementation Instructions** (v2.4 Section 7) and requires explicit user approval before advancing.
 
 ---
 
-## Phase 0: Initialization and Preparation *(Current Phase)*
-- **Scope:** Read v2.2 PDF, inspect environment & Git, create directory structure, `.gitignore`, `README.md`, `PROJECT_RULES.md`, architecture/DB/API/testing docs, roadmap, backlog, and risk register.
-- **Exit Gate:** All Phase 0 docs verified; zero application source code generated; explicit user approval for Phase 1.
+## Phase A: Foundation
+- **A1 (Complete):** Git repository initialization (`main`), `.gitignore` verification, secret scan, core rules, and purple-and-white UI alignment.
+- **A1.1 (Current):** Integration of v2.3 Product Specification and v2.4 Production Readiness Addendum into repository docs.
+- **A2+ (Next):** Backend (`venv`, FastAPI, Pydantic, SQLAlchemy 2.x, Alembic, Pytest) and Frontend (`Vite`, `React`, `Tailwind`, `Router`, `Axios`, `Lucide`, `Recharts`, `Vitest`) setup; PostgreSQL connection & initial migrations; authentication, RBAC, rate-limited login/recovery, structured logging (with redaction), error handling, and `/api/v1/health`.
+- **Exit Gate:** Student and admin can securely sign in; protected API tests prove student-to-student isolation and admin-only enforcement; clean environment setup documented.
 
-## Phase 1: Environment and Application Foundation
-- **Scope:** Initialize `backend/` (Python venv, FastAPI, Pydantic, SQLAlchemy 2.x, Alembic, Pytest) and `frontend/` (Vite, React, Tailwind CSS, React Router DOM, Axios, Lucide, Recharts, Vitest); verify PostgreSQL connectivity and `/api/v1/health`.
-- **Exit Gate:** Both servers boot locally and health check passes.
+## Phase B: Core Intelligence MVP
+- **Scope:** Student profile & 3 target roles; curated JD dataset (~90 JDs with source/date); controlled skill taxonomy & synonym map; human extraction review; deterministic demand & weighted match-score/coverage engine; reviewed topic MCQ assessments; explainable gap report ("not yet assessed" labelling); prioritized learning roadmap.
+- **Exit Gate:** Complete student journey passes E2E tests using versioned, traceable data and reviewed assessment evidence.
 
-## Phase 2: Authentication and Database
-- **Scope:** Implement v2.2 core SQLAlchemy models + initial Alembic migration; implement registration, login, salted password hashing, and RBAC (`student` vs `admin`).
-- **Exit Gate:** Auth & RBAC unit/integration tests pass.
+## Phase C: Admin Operations
+- **Scope:** Admin Portal modules for Student Management, Assessment/Question Bank Management, Learning-Resource Assignment, basic anonymized cohort reporting, and audit event logging for sensitive actions.
+- **Exit Gate:** Authorized staff can operate the MVP without direct DB edits; exports respect permissions and are audited/tested.
 
-## Phase 3: Frontend UI and Portals
-- **Scope:** Build purple-and-white SaaS design system, reusable UI primitives, navigation shells for Student Portal and Admin Portal, and login/register views.
-- **Exit Gate:** Responsive Student & Admin portal shells and UI states verified with Vitest component tests.
+## Phase D: Pilot
+- **Scope:** Pilot with 15–30 students and 2–3 placement staff; measure extraction precision/recall (≥85% target), perceived usefulness (≥70% target), and pre/post score change; triage and close critical defects.
+- **Exit Gate:** Pilot findings, defects, dataset limitations, and measured metrics documented; critical issues closed.
 
-## Phase 4: Job Intelligence
-- **Scope:** Ingest ~90 job descriptions (~30 each for Business Analyst, Data Analyst, Project Coordinator) with `source` and `date`; implement Pandas/NumPy skill extraction, controlled taxonomy normalization, and Admin review workflow.
-- **Exit Gate:** Extraction recall & precision validated against tagged sample (target ≥ 85%).
+## Phase E: Production Hardening
+- **Scope:** Staging environment, performance/load checks (p95 < 500 ms target for ordinary reads), background job verification, observability/monitoring, daily automated backups + proven restore drill, security & DPDP privacy review, deployment/rollback runbook.
+- **Exit Gate:** All v2.4 Section 4 Release Gates pass and operational ownership is assigned.
 
-## Phase 5: Student Profiles
-- **Scope:** Implement target role selection, student profile, self-rated skills, projects, and courses CRUD scoped to the logged-in student.
-- **Exit Gate:** Student profile persistence and ownership checks pass.
-
-## Phase 6: Assessment Engine
-- **Scope:** Implement Admin question review/management and Student short topic-based MCQ assessments with explanations for incorrect answers and 0–1 score recording.
-- **Exit Gate:** Assessment submission, scoring, and explanation rendering verified.
-
-## Phase 7: Skill-Gap Engine
-- **Scope:** Implement exact v2.2 weight ($W$), Verified Match Score, and Assessment Coverage calculations; display explainable report with untested-skill caveat and guidance-only disclaimer.
-- **Exit Gate:** Formula tests match v2.2 illustrative example and edge cases.
-
-## Phase 8: Learning Roadmap
-- **Scope:** Rank unverified/weak skills by role weight $W$, attach suggested learning resources, and implement learning progress tracking.
-- **Exit Gate:** Roadmap ordering and progress updates verified.
-
-## Phase 9: Admin Analytics
-- **Scope:** Build Admin role-wise skill demand charts and anonymized student cohort gap analytics (respecting Week 9 fallback if needed).
-- **Exit Gate:** Cohort queries verified to exclude student PII.
-
-## Phase 10: Testing and Deployment
-- **Scope:** Complete end-to-end testing, execute student pilot (15–30 students: test, study, retest), measure pilot targets, and prepare free-tier deployment & final documentation.
-- **Exit Gate:** Core platform tested, pilot feedback addressed, core features 100% functional.
-
-## Optional Phase 11: Education Loan Planner *(Post-Core Only)*
-- **Scope:** Build optional EMI, total repayment, total interest, zero-interest handling, and salary-share estimator with "estimates only, not financial advice" disclaimer.
-- **Precondition:** Allowed **only after** Phases 1–10 core features are complete and approved.
+## Phase F: Expansion
+- **Scope:** Phase 2 career workflows (Opportunities, My Applications, Resume/ATS compatibility check, rubric-based AI Mock Interview), Phase 3 learning/institutional expansion (Learning Hub, Course Player, Certificates, Alumni Insights, Integrations), and Optional Education Loan Planner (estimates only, not financial advice).
+- **Exit Gate:** Each module passes user validation, acceptance criteria, API/privacy review, and automated tests before release.

@@ -1,16 +1,17 @@
-# Technology Decisions — PlacementReady (v2.2)
+# Technology Decisions — PlacementReady (v2.3 & v2.4)
 
-All technology choices prioritize **free and open-source tools** with zero mandatory paid APIs or subscriptions.
+All technology choices prioritize **free and open-source tools** and align with v2.3 Section 7 and v2.4 Section 2.
 
-| Layer | Selected Stack | Rationale |
+| Layer | Selected Stack | Architectural & Production Rationale |
 | :--- | :--- | :--- |
-| **Frontend Core** | React + Vite + JavaScript/JSX | Fast local dev server, component reusability, zero licensing cost, wide ecosystem. |
-| **Styling & UI** | Tailwind CSS + Lucide React | Utility-first purple-and-white enterprise SaaS styling with crisp minimal icons. |
-| **Routing & HTTP** | React Router DOM + Axios | Standard SPA portal routing with role guards and centralized API/auth interceptors. |
-| **Charts** | Recharts | Declarative React charts for role-wise skill demand, match/coverage visuals, and cohort gaps. |
-| **Backend API** | Python + FastAPI + Pydantic | High-performance async REST API, automatic OpenAPI docs, strict Pydantic request/response validation. |
-| **ORM & Migrations** | SQLAlchemy 2.x + Alembic | Type-safe relational mapping and reproducible PostgreSQL schema migrations. |
-| **Database** | PostgreSQL | Reliable open-source RDBMS suited for relational integrity and cohort aggregation queries. |
-| **Data Analysis** | Python + Pandas + NumPy | Clean tabular normalization of ~90 JDs, skill frequency counting, and vectorized gap calculations. |
-| **Testing** | Pytest + Vitest | Industry-standard open-source test runners for Python backend and Vite/React frontend. |
-| **Tooling** | Google Antigravity + Git + GitHub | AI-assisted phased development with strict version control and review gates. |
+| **Frontend Core** | React + Vite + JavaScript/JSX | Fast local dev, reusable components, typed API contracts, zero licensing cost. |
+| **Styling & UI** | Tailwind CSS + Lucide React | Utility-first **purple-and-white** enterprise SaaS styling, layout lock consistency, crisp minimal icons. |
+| **Routing & HTTP** | React Router + Axios | Separate Student & Admin portal shells, centralized API client/error handling, usability route guards (auth enforced server-side). |
+| **Charts** | Recharts | Accessible interactive charts for role-wise demand, match/coverage visuals, and anonymized cohort gaps. |
+| **Backend API** | Python + FastAPI + Pydantic | Versioned REST endpoints (`/api/v1/*`), strict Pydantic validation, service-layer separation, rate limiting, structured logging. |
+| **ORM & Migrations** | SQLAlchemy 2.x + Alembic | Relational constraints, explicit indexes, transactions, connection pooling, and reviewed/reversible schema migrations. |
+| **Database** | PostgreSQL | Reliable open-source RDBMS for relational integrity, cohort aggregations, audit logs, and daily backup/restore drills. |
+| **Data Analysis** | Python + Pandas + NumPy | Deterministic skill normalization, demand calculation, and weighted match-score/coverage computation (strictly separate from AI). |
+| **Background Jobs & Storage** | Async/worker job queue + private file storage | Offloads slow JD/resume parsing, bulk imports, and report generation with idempotent retries; stores uploads outside public web root. |
+| **Testing & Observability** | Pytest + Vitest + Structured Logs | Automated unit, API integration, security/isolation, E2E, performance, and recovery tests with PII/secret log redaction. |
+| **Tooling** | Google Antigravity + Git + GitHub | Incremental, reviewable phased delivery with strict release gates. |

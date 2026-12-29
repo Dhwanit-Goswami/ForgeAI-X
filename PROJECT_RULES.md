@@ -4,11 +4,12 @@ This document defines the mandatory engineering, security, UI/UX, workflow, and 
 
 ---
 
-## 1. Source of Truth & Specification Governance
-- **v2.2 (`PlacementReady_Project_Description_v2.2.pdf`):** Authoritative source for original functional scope, target roles (*Business Analyst*, *Data Analyst*, *Project Coordinator*), Student/Admin portal features, skill-gap formulas, and optional Education Loan Planner.
-- **v2.4 (Production Readiness Addendum):** Authoritative source for production architecture, security, testing, implementation discipline, and release requirements. *(Note: The v2.4 PDF is not yet present in the workspace and must be supplied manually; do not invent its contents.)*
-- **No Unauthorized Scope Expansion:** Do not add roles beyond the 3 initial target roles or build future enhancements during MVP phases.
-- **Optional Education Loan Planner:** Strictly **OPTIONAL / LOW PRIORITY**. It must NOT be implemented until all core Student and Admin features are functional.
+## 1. Source of Truth & Specification Hierarchy
+- **v2.3 (`PlacementReady_v2.3_Product_Spec_and_v2.4_Production_Addendum.pdf`, Pages 1–8):** Primary source for product requirements, Student/Admin portal structure, purple-and-white UI/UX & layout lock rules, Ganpat University + PlacementReady branding, workflows, conceptual data entities, match-score formula, and MVP vs. Phase 2/3/Optional delivery scope.
+- **v2.4 (`PlacementReady_v2.3_Product_Spec_and_v2.4_Production_Addendum.pdf`, Pages 9–15):** Authoritative source for mandatory engineering controls, production risk mitigations, feature-specific acceptance criteria, security, testing, and release gates.
+- **v2.2 (`PlacementReady_Project_Description_v2.2.pdf`):** Earlier baseline preserved in root; superseded by v2.3/v2.4 where updated.
+- **MVP Prioritization Rule (v2.3 / v2.4):** Build the evidence-based career-intelligence core first (`target role → student profile → job-demand analysis → assessment evidence → explainable skill-gap report → prioritized learning roadmap`). Do not allow secondary modules to delay the core journey.
+- **Optional Education Loan Planner:** Strictly **OPTIONAL / CONDITIONAL** until the core platform is stable; EMI results must disclose assumptions and state they are estimates, not financial advice.
 
 ---
 
@@ -38,18 +39,13 @@ This document defines the mandatory engineering, security, UI/UX, workflow, and 
 
 ---
 
-## 4. Security & Privacy Standards
-- **Passwords:** Always store as **salted hashes** (e.g., bcrypt/argon2); never store or log plain-text passwords.
-- **Authorization:** Every protected endpoint must verify authentication and enforce **role-based access control (RBAC)**.
-  - Students may access **only their own** profile, skills, assessments, and roadmap records.
-  - Admins see **anonymized cohort data**; student-level PII must not be exposed in cohort analytics.
-- **Secrets Management:** Store credentials, JWT secrets, and database URLs in `.env` environment variables; **never commit `.env` or secrets to Git**.
-- **Privacy & Responsible Use (v2.2 Section 14):**
-  - Obtain informed consent and explain how student data is used.
-  - Collect only information required for the platform's stated purpose.
-  - Follow applicable Indian data-protection requirements, including the **Digital Personal Data Protection Act, 2023 (DPDP Act)**.
-  - Clearly disclose that the **Verified Match Score is guidance only** and does not predict placement, hiring, or selection.
-  - Clearly disclose that the **Education Loan Planner** (when built) provides **estimates only, not financial advice**.
+## 4. Security, Privacy & v2.4 Production Controls
+- **Passwords & Session Lifecycle:** Store passwords strictly as proven salted hashes (never plain text); manage secure token/session lifecycle with protected refresh/logout flows and rate-limited login/recovery.
+- **Authorization & Data Isolation:** Every protected backend endpoint and object must enforce server-side authorization (**deny by default**). Client-side role flags or hidden UI elements are never an authorization boundary. Enforce and test student-to-student isolation and least-privilege admin roles.
+- **Secure File Uploads:** Allow-list file types, validate MIME and file signatures, enforce size limits, rename stored files, store outside the public web root, and authorize every download (short-lived signed links or authenticated download endpoints).
+- **Secrets Management & Log Redaction:** Store credentials, tokens, and database URLs in `.env` / secrets manager; never commit secrets to Git. Redact passwords, tokens, resume contents, and sensitive personal data from all logs.
+- **Deterministic Logic vs. AI:** Keep deterministic calculations (skill normalization, demand percentages, weighted match score, scoring, eligibility, KPIs) strictly separate from AI-generated text; validate AI outputs against schemas with safe fallbacks.
+- **Audit Logging & Privacy (DPDP Act 2023):** Audit sensitive actions (role changes, exports, bulk updates, publishing, application-stage changes). Obtain informed consent, collect minimum required data, support correction/export/deletion workflows, and clearly state that match scores and ATS/loan outputs are guidance/estimates only.
 
 ---
 
@@ -64,9 +60,9 @@ This document defines the mandatory engineering, security, UI/UX, workflow, and 
 
 ## 6. UI/UX Design Rules
 - **Direction:** Minimal, modern, professional enterprise SaaS appearance.
-- **Color System:** **Purple-and-white design system** (crisp white backgrounds, neutral/soft-tinted surfaces, dark slate typography, restrained purple accents).
-- **Portal Separation:** Separate Student and Admin portals sharing consistent typography, spacing, and reusable components.
-- **Requirements:** Responsive layouts, accessible contrast (WCAG AA), clear loading/empty/error/success states.
+- **Color System:** **Purple-and-white design system** (crisp white backgrounds, subtle lavender/neutral surfaces, dark navy/purple sidebar, dark slate typography, restrained purple/indigo accents; semantic status colors used sparingly).
+- **Branding & Portal Separation:** **Ganpat University + PlacementReady** branding in the sidebar; separate **Student Portal** and **Admin Portal** shells with **layout lock rules** (fixed sidebar width, header height, margins, title placement, card grid, spacing, and typography across sibling pages).
+- **Requirements:** Desktop-first responsive layouts (with tablet/mobile adaptations), accessible contrast (WCAG AA), clear **loading, empty, validation, error, permission-denied, and success** states, and functional Quick Actions.
 - **Strict Prohibitions:** **No unnecessary visual complexity**, **no neon colors**, **no excessive gradients**, **no unnecessary animations**.
 
 ---

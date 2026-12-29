@@ -4,12 +4,13 @@
 
 **PlacementReady** is a career intelligence and skill-gap analysis platform that helps students understand employer expectations, validate their skills through topic assessments, and decide what to learn next.
 
-- **Specification Reference:**
-  - **v2.2 (`PlacementReady_Project_Description_v2.2.pdf`):** Original functional scope and product requirements *(present in workspace)*.
-  - **v2.4 (Production Readiness Addendum):** Production architecture, security, testing, implementation discipline, and release requirements *(pending manual supply in workspace)*.
+- **Specification Hierarchy:**
+  - **v2.3 (Pages 1–8 of [PlacementReady_v2.3_Product_Spec_and_v2.4_Production_Addendum.pdf](./docs/reference/PlacementReady_v2.3_Product_Spec_and_v2.4_Production_Addendum.pdf)):** Primary product requirements, Student/Admin portal structure, purple-and-white UI/UX & layout lock rules, Ganpat University + PlacementReady branding, 7-step core user journey, conceptual data entities, match-score formula, and MVP vs. Phase 2/3/Optional delivery scope.
+  - **v2.4 (Pages 9–15 of the same reference PDF):** Mandatory engineering controls, production risk register, feature-specific acceptance criteria, security, testing, and release gates.
+  - **v2.2 ([PlacementReady_Project_Description_v2.2.pdf](./PlacementReady_Project_Description_v2.2.pdf)):** Earlier baseline preserved for reference; superseded by v2.3 where updated.
 - **Area:** Education Technology (EdTech), Career Intelligence, and Data Analytics
 - **Product Type:** Full-stack web application (Student Portal + Admin Portal)
-- **Project Status:** **Phase A1 (Repository Initialization & Specification Alignment)** — Proposed project description and architecture. Dataset findings, pilot outcomes, and success claims will be added only after they have been measured.
+- **Project Status:** **Phase A1.1 (Specification Integration)** — Design-aligned project description and proposed architecture. Dataset findings, pilot outcomes, integration status, and success claims must be added only after they have been measured or verified.
 
 ---
 
@@ -94,7 +95,7 @@ All development prioritizes free and open-source tools; no paid APIs or subscrip
 ## Architecture Overview
 
 PlacementReady uses a decoupled client-server architecture:
-- **React Frontend** (`frontend/`): Serves the Student and Admin portals, interactive Recharts visualizations, and Purple-and-White enterprise SaaS UI.
+- **React Frontend** (`frontend/`): Serves the Student and Admin portals, interactive Recharts visualizations, and Purple-and-White enterprise SaaS UI (with Ganpat University + PlacementReady branding and layout lock rules).
 - **FastAPI Backend** (`backend/`): Exposes versioned REST endpoints (`/api/v1/...`), enforces role-based access control, and orchestrates business rules.
 - **Analysis Engine** (Python + Pandas + NumPy): Performs skill normalization, role-wise demand calculation, and verified skill-gap/coverage scoring.
 - **PostgreSQL Database**: Stores users, roles, student profiles, skills, job descriptions, questions, and assessment results via SQLAlchemy 2.x and Alembic migrations.
