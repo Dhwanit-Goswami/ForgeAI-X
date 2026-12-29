@@ -1,0 +1,77 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+.virtualenv/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Node.js dependencies and caches
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend build directories
+frontend/dist/
+frontend/build/
+.vite/
+out/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+*.pem
+*.key
+
+# IDE and OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Test caches and coverage reports
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+.vitest/
+.tox/
+.nox/
+
+# Logs and local databases
+*.log
+*.sqlite
+*.db
