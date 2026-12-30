@@ -17,9 +17,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=cfg.app_name,
         version=cfg.app_version,
         debug=cfg.debug,
-        docs_url="/docs" if cfg.docs_enabled else None,
-        redoc_url="/redoc" if cfg.docs_enabled else None,
-        openapi_url="/openapi.json" if cfg.docs_enabled else None,
+        docs_url="/docs" if cfg.is_docs_enabled else None,
+        redoc_url="/redoc" if cfg.is_docs_enabled else None,
+        openapi_url="/openapi.json" if cfg.is_docs_enabled else None,
     )
 
     @application.exception_handler(StarletteHTTPException)

@@ -40,7 +40,11 @@ def test_invalid_route_returns_structured_404() -> None:
 
 
 def test_production_config_disables_docs_and_debug() -> None:
-    prod_settings = Settings(app_env="production", debug=False, docs_enabled=False)
+    prod_settings = Settings(
+        _env_file=None,
+        app_env="production",
+        database_url="postgresql+psycopg://prod_user:prod_pass@localhost:5432/placementready_prod",
+    )
     prod_app = create_app(prod_settings)
     prod_client = TestClient(prod_app)
 

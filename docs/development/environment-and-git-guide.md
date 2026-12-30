@@ -5,11 +5,11 @@ Inspected on `2026-12-21` in `c:\Users\hp\OneDrive\Desktop\MP02` (Windows):
 
 | Software | Status | Detected Version | Notes |
 | :--- | :--- | :--- | :--- |
-| **Python** | Installed & verified | `3.14.0` | Isolated `backend/.venv/` created; `fastapi==0.170.1`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `pytest==9.2.0`, `httpx==0.29.0` verified compatible |
+| **Python** | Installed & verified | `3.14.0` | Isolated `backend/.venv/` created; `fastapi==0.170.1`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `pydantic-settings==2.16.4`, `sqlalchemy==2.1.10`, `alembic==1.20.1`, `psycopg[binary]==3.3.11`, `pytest==9.2.0`, `httpx==0.29.0` verified compatible |
 | **Node.js** | Installed | `v25.2.1` | Ready for Vite + React setup in Phase 1 |
 | **npm** | Installed | `11.6.3` | Ready for frontend package management in Phase 1 |
 | **Git** | Installed | `2.54.0.windows.1` | Ready for local repository initialization |
-| **PostgreSQL (`psql`)** | Installed | `18.6` | CLI detected; verify running service & local DB in Phase 1 |
+| **PostgreSQL (`psql`)** | Installed & listening | `18.6` | `pg_isready -h localhost -p 5432` accepting connections; SQLAlchemy 2.x + Alembic configured in Phase A3 |
 
 ### Missing Software
 - **None** of the five core required tools (Python, Node.js, npm, Git, PostgreSQL) are missing.
