@@ -5,7 +5,7 @@ Inspected on `2026-12-21` in `c:\Users\hp\OneDrive\Desktop\MP02` (Windows):
 
 | Software | Status | Detected Version | Notes |
 | :--- | :--- | :--- | :--- |
-| **Python** | Installed | `3.14.0` | Ready for virtual environment setup in Phase 1 |
+| **Python** | Installed & verified | `3.14.0` | Isolated `backend/.venv/` created; `fastapi==0.170.1`, `uvicorn==0.58.0`, `pydantic==2.14.4`, `pytest==9.2.0`, `httpx==0.29.0` verified compatible |
 | **Node.js** | Installed | `v25.2.1` | Ready for Vite + React setup in Phase 1 |
 | **npm** | Installed | `11.6.3` | Ready for frontend package management in Phase 1 |
 | **Git** | Installed | `2.54.0.windows.1` | Ready for local repository initialization |

@@ -10,7 +10,7 @@
   - **v2.2 ([PlacementReady_Project_Description_v2.2.pdf](./PlacementReady_Project_Description_v2.2.pdf)):** Earlier baseline preserved for reference; superseded by v2.3 where updated.
 - **Area:** Education Technology (EdTech), Career Intelligence, and Data Analytics
 - **Product Type:** Full-stack web application (Student Portal + Admin Portal)
-- **Project Status:** **Phase A1.1 (Specification Integration)** — Design-aligned project description and proposed architecture. Dataset findings, pilot outcomes, integration status, and success claims must be added only after they have been measured or verified.
+- **Project Status:** **Phase A2 (Python Environment & FastAPI Backend Foundation)** — FastAPI skeleton and health endpoint verified; PostgreSQL, auth, and business modules not yet implemented.
 
 ---
 
@@ -104,6 +104,7 @@ PlacementReady uses a decoupled client-server architecture:
 
 ## Documentation Index
 
+- [Backend Setup & Run Guide](./backend/README.md) — Phase A2 FastAPI setup, PowerShell commands, and `pytest` instructions
 - [PROJECT_RULES.md](./PROJECT_RULES.md) — Coding standards, security, UI/UX rules, Git workflow, and Antigravity phase protocol
 - [System Architecture](./docs/architecture/system-architecture.md)
 - [Requirements Specification](./docs/requirements/requirements-specification.md)
