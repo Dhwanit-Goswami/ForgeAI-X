@@ -44,6 +44,7 @@ def test_production_config_disables_docs_and_debug() -> None:
         _env_file=None,
         app_env="production",
         database_url="postgresql+psycopg://prod_user:prod_pass@localhost:5432/placementready_prod",
+        jwt_secret_key="prod-test-secret-key-at-least-32-characters-long",
     )
     prod_app = create_app(prod_settings)
     prod_client = TestClient(prod_app)

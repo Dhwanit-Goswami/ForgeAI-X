@@ -37,6 +37,7 @@ def test_settings_rejects_default_database_url_in_production() -> None:
         _env_file=None,
         app_env="production",
         database_url="postgresql+psycopg://prod_user:strong_secret@db.internal:5432/placementready",
+        jwt_secret_key="prod-test-secret-key-at-least-32-characters-long",
     )
     assert prod.is_production is True
     assert prod.debug is False
@@ -93,5 +94,5 @@ def test_alembic_config_and_metadata_discovery() -> None:
     script_dir = ScriptDirectory.from_config(alembic_cfg)
 
     assert Path(script_dir.dir).resolve() == (backend_dir / "alembic").resolve()
-    assert script_dir.get_heads() == []
+    assert script_dir.get_heads() == ["20261230_0001"]
     assert Base.metadata is not None

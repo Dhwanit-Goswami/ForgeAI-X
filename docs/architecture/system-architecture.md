@@ -42,9 +42,11 @@
 - **Stack:** Python, FastAPI, Pydantic.
 - **Controls (v2.4 Section 2):** Versioned REST endpoints (`/api/v1/*`); Pydantic request/response validation; dedicated service layer for business rules; consistent error responses; request size limits; server-side auth & RBAC dependencies (**deny by default**); rate limiting on sensitive endpoints (login, recovery); structured logging.
 
-### 2.3 Authentication, Session Lifecycle & Data Isolation
-- **Passwords & Tokens:** Proven salted password-hashing algorithm; secure token/session lifecycle; protected refresh and logout/revocation flows; rate-limited login and account recovery.
-- **Student Data Isolation:** Students access **only** their own profiles, skills, assessments, resumes, and applications. Cross-student access and unauthorized admin actions must be blocked server-side and verified with negative tests.
+### 2.3 Authentication, Session Lifecycle & Data Isolation (Phase A4)
+- **Passwords & Tokens:** Passwords hashed with **Argon2id** (`argon2-cffi`, constant-time verification). Short-lived JWT access tokens (`PyJWT`, explicit `HS256`/`HS384`/`HS512`, `15 min` default) paired with cryptographically random refresh tokens stored as SHA-256 hashes in `auth_sessions`.
+- **Rotation & Logout:** Refresh tokens rotate on use; reuse of a previously rotated token revokes all active sessions for that user. `logout` / `logout-all` and account deactivation revoke refresh sessions immediately (stateless access tokens remain valid at most until `exp`, default 15 minutes).
+- **Admin Provisioning:** Initial admin accounts are provisioned exclusively via the trusted CLI (`python -m app.cli.create_admin`) with hidden password input—no public admin registration endpoint exists.
+- **Student Data Isolation:** Server-side dependencies (`get_current_user`, `require_active_user`, `require_role`) enforce deny-by-default RBAC (`401` unauthenticated, `403` inactive/unauthorized). Students access only their own records; cross-student access and unauthorized admin actions are verified with negative tests.
 - **Least-Privilege Admin & Cohort Privacy:** Admin access is permission-based; cohort reporting uses aggregated or anonymized insights wherever individual identity is not required.
 
 ### 2.4 PostgreSQL & SQLAlchemy 2.x

@@ -7,6 +7,8 @@ from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _DEFAULT_DEV_DATABASE_URL = "postgresql+psycopg://postgres:postgres@localhost:5432/placementready_dev"
+_DEFAULT_DEV_JWT_SECRET = "dev-only-insecure-secret-do-not-use-in-production-32chars"
+_ALLOWED_JWT_ALGORITHMS = {"HS256", "HS384", "HS512"}
 
 
 class Settings(BaseSettings):
@@ -32,6 +34,14 @@ class Settings(BaseSettings):
     db_pool_timeout: int = Field(default=30, ge=1, le=300)
     db_pool_recycle: int = Field(default=1800, ge=60)
     db_echo: bool = Field(default=False)
+
+    jwt_secret_key: str = Field(default=_DEFAULT_DEV_JWT_SECRET)
+    jwt_algorithm: str = Field(default="HS256")
+    jwt_issuer: str = Field(default="placementready-api")
+    jwt_audience: str = Field(default="placementready-clients")
+    access_token_expire_minutes: int = Field(default=15, ge=1, le=120)
+    refresh_token_expire_days: int = Field(default=7, ge=1, le=90)
+    password_min_length: int = Field(default=8, ge=8, le=128)
 
     @property
     def debug(self) -> bool:
@@ -65,13 +75,38 @@ class Settings(BaseSettings):
             )
         return cleaned
 
+    @field_validator("jwt_algorithm")
+    @classmethod
+    def validate_jwt_algorithm(cls, value: str) -> str:
+        """Allow only explicit HMAC algorithms; reject 'none' or arbitrary algorithms."""
+        alg = value.strip().upper()
+        if alg not in _ALLOWED_JWT_ALGORITHMS:
+            raise ValueError(f"Unsupported JWT algorithm: {value}. Allowed: {_ALLOWED_JWT_ALGORITHMS}")
+        return alg
+
+    @field_validator("jwt_secret_key")
+    @classmethod
+    def validate_jwt_secret(cls, value: str) -> str:
+        """Ensure JWT signing secret has sufficient length."""
+        cleaned = value.strip()
+        if len(cleaned) < 32:
+            raise ValueError("JWT_SECRET_KEY must be at least 32 characters long.")
+        return cleaned
+
     @model_validator(mode="after")
     def validate_production_settings(self) -> "Settings":
-        """Reject insecure default database credentials in production."""
+        """Reject insecure default database credentials and JWT secrets in production."""
         if self.app_env == "production":
             if self.database_url == _DEFAULT_DEV_DATABASE_URL or "USER:PASSWORD" in self.database_url:
                 raise ValueError(
                     "Production environment requires an explicit, non-default DATABASE_URL."
+                )
+            if (
+                self.jwt_secret_key == _DEFAULT_DEV_JWT_SECRET
+                or "CHANGE_ME" in self.jwt_secret_key.upper()
+            ):
+                raise ValueError(
+                    "Production environment requires an explicit, non-default JWT_SECRET_KEY."
                 )
         return self
 
