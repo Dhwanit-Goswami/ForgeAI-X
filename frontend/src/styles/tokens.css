@@ -1,0 +1,24 @@
+/* PlacementReady Design Tokens — Preserved from Figma Reference */
+:root {
+  --pr-sidebar-start: #0f0a2e;
+  --pr-sidebar-end: #1e1047;
+  --pr-canvas: #f8f7fc;
+  --pr-surface: #ffffff;
+  --pr-lavender-tint: #f3e8ff;
+  --pr-lavender-soft: #f5f3ff;
+  --pr-primary: #6d28d9;
+  --pr-primary-hover: #5b21b6;
+  --pr-secondary: #7c3aed;
+  --pr-text-primary: #0f172a;
+  --pr-text-secondary: #64748b;
+  --pr-border: #e2e8f0;
+  --pr-success-text: #15803d;
+  --pr-success-bg: #dcfce7;
+  --pr-warning-text: #b45309;
+  --pr-warning-bg: #fef3c7;
+  --pr-danger-text: #b91c1c;
+  --pr-danger-bg: #fee2e2;
+  --pr-info-text: #1d4ed8;
+  --pr-info-bg: #dbeafe;
+  --pr-shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+}
